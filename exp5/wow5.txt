@@ -1,0 +1,42 @@
+Experiment 5: Creation of a Simple HTTP Server in Python
+1. Objective
+To create a simple HTTP server using Python's built-in HTTP server module and serve files from a directory.
+2. Theory
+Python provides the http.server module to create a basic HTTP server without writing a complete server implementation.
+
+SimpleHTTPRequestHandler serves files from the current working directory.
+
+For example, if the directory contains:
+index.html
+about.html
+style.css
+
+
+The browser can request and access these files through HTTP.
+
+
+
+
+
+
+5. Execution
+Make sure both files are in the same folder.
+python3 simple_server.py
+
+
+Open:
+http://127.0.0.1:8000
+
+
+To open the HTML page directly:
+http://127.0.0.1:8000/index.html
+
+
+
+
+
+7. Important concepts
+- SimpleHTTPRequestHandler automatically serves files.
+- TCPServer creates a TCP server.
+- 0.0.0.0 means the server listens on all available IPv4 network interfaces.
+- serve_forever() continuously handles incoming HTTP requests.

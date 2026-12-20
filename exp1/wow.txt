@@ -1,0 +1,30 @@
+Experiment 1: Implementation and Establishment of Socket Client-Server Communication in Python
+1. Objective
+To establish communication between a client and a server using Python socket programming and the TCP protocol.
+2. Theory
+Socket programming allows two devices or processes to communicate through a network.
+
+There are two main components:
+- Server: Waits for client connections.
+- Client: Connects to the server and exchanges messages.
+We use TCP because it provides reliable communication.
+
+
+
+
+1 server 1 client just establish the communication between them 
+step1 : python server.py 
+step2 : python client.py
+
+socket.socket()	    Creates a socket
+AF_INET	            Uses IPv4
+SOCK_STREAM	        Uses TCP
+bind()	            Assigns IP and port
+listen(5)	        Waits for connections
+accept()	        Accepts client connection
+connect()	        Connects to server
+send()	            Sends bytes
+recv(1024)	        Receives up to 1024 bytes
+encode()	        Converts string to bytes
+decode()	        Converts bytes to string
+close()	            Closes socket

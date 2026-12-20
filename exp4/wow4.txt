@@ -1,0 +1,40 @@
+Part B: HTTP Server Programming (Experiments 4–7)
+These four experiments are related. First, understand how a browser communicates with a web server.
+
+Experiment 4: HTTP Server Responds with a Webpage in Python
+1. Objective
+To create an HTTP server using Python that responds to a client's request with an HTML webpage.
+2. Theory
+HTTP stands for Hypertext Transfer Protocol.
+
+When you enter a website address in a browser:
+1. The browser sends an HTTP request.
+2. The web server receives the request.
+3. The server processes the request.
+4. The server sends an HTTP response.
+5. The browser displays the webpage.
+We will use:
+- http.server
+- socketserver
+
+command:   python3 http_response.py
+open browser: http://127.0.0.1:8000
+
+
+
+
+
+
+
+
+6. Important code explanation
+Code	                                Explanation
+BaseHTTPRequestHandler	                Handles HTTP requests
+do_GET()	                            Handles GET requests
+send_response(200)	                    Sends HTTP success status
+send_header()	                        Adds an HTTP response header
+end_headers()	                        Ends the response headers
+wfile.write()	                        Sends webpage content
+serve_forever()	                        Keeps the server running
+
+Important: HTTP status code 200 means OK or successful request.

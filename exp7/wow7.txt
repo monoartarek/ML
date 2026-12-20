@@ -1,0 +1,44 @@
+Experiment 7: Testing HTML Code and a Webpage with Previous Lab 5 and 6 HTTP Server
+1. Objective
+To create an HTML webpage and test it using the HTTP server created in Experiments 5 and 6.
+2. Theory
+HTML stands for HyperText Markup Language.
+
+It is used to create the structure of webpages.
+
+An HTTP server delivers the HTML file to the browser. The browser interprets the HTML and displays the webpage.
+
+
+
+
+
+
+
+5. Run HTTP server
+For Experiment 5:
+python3 -m http.server 8000
+
+
+For Experiment 6:
+python3 -m http.server 8000 --bind 127.0.0.1
+
+
+Open:
+http://127.0.0.1:8000/index.html
+
+we bind the this file with the exp 5 and exp6 thats why we dont need here any others python file to run 
+
+
+
+
+
+HTML tag	Purpose
+<html>	Root element
+<head>	Contains page metadata
+<title>	Sets browser tab title
+<body>	Contains visible content
+<h1>	Main heading
+<p>	Paragraph
+<button>	Creates a button
+<style>	Adds CSS
+<script>	Adds JavaScript

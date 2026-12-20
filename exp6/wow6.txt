@@ -1,0 +1,51 @@
+Experiment 6: Creation of an HTTP Server Only as Localhost Serving in Python
+1. Objective
+To create an HTTP server that is accessible only from the local computer.
+2. Theory
+Localhost is a special hostname that refers to the same device.
+
+Its IPv4 loopback address is:
+127.0.0.1
+
+
+When a server binds to 127.0.0.1, other devices on the network cannot directly access it through the server's LAN IP.
+
+
+
+
+
+
+
+5. Execution
+python3 localhost_server.py
+
+
+Open the browser:
+http://127.0.0.1:8000
+
+
+
+
+7. Difference between Experiment 5 and Experiment 6
+Experiment 5	                    Experiment 6
+---------------------------------|----------------------------------------------------
+Uses 0.0.0.0	                 |  Uses 127.0.0.1
+---------------------------------|---------------------------------------------------
+Listens on all IPv4 interfaces	 |   Listens only on loopback
+---------------------------------|---------------------------------------------------
+Can be accessed from other       |
+devices if network/firewall      |
+allows	                         |  Not directly accessible from other devices
+                                 |
+---------------------------------|---------------------------------------------------
+Network-accessible configuration |	Local-only configuration
+---------------------------------|---------------------------------------------------
+
+
+
+
+Very important viva question:
+
+Why do we use 127.0.0.1?
+
+Answer: It is the loopback address used to communicate with services running on the same computer.

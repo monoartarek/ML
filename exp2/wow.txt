@@ -1,0 +1,23 @@
+Experiment 2: Implementation and Establishment of Echo Socket Client-Server Communication in Python
+1. Objective
+To implement an echo server that receives a message from the client and sends the same message back.
+2. Theory
+An Echo Server is a server that returns exactly the same message it receives from the client.
+
+Client sends: Hello World
+
+Server returns: Hello World
+
+The difference between Experiment 1 and Experiment 2 is that 
+Experiment 1 sends a predefined response, whereas Experiment 2 sends back the received message(same message or echo).
+
+
+
+
+Enter message: Hello
+Echo from server: Hello
+
+Enter message: Python
+Echo from server: Python
+
+Enter message: exit

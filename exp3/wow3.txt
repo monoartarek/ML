@@ -1,0 +1,44 @@
+Experiment 3: Implementation and Establishment of Socket Server and Multithreaded Client Communication in Python
+1. Objective
+To implement a multithreaded socket server that can communicate with multiple clients simultaneously.
+2. Theory
+Normally, a basic socket server handles one client at a time.
+
+Multithreading allows a server to create separate threads to handle multiple clients concurrently.
+
+A thread is a small unit of execution within a proce
+Client 1 ── Thread 1 ──┐
+Client 2 ── Thread 2 ──┼── Server
+Client 3 ── Thread 3 ──┘
+Python provides the threading module for multithreading.
+
+
+
+
+
+
+5. Execution
+
+Start the server:
+python3 multi_server.py
+
+
+Open two or three additional terminals and run:
+python3 multi_client.py
+
+
+Each client will communicate independently with the server.
+
+
+
+
+
+
+Function	            Purpose
+threading.Thread()	    Creates a thread
+target	                Specifies the function to execute
+args	                Passes arguments to the function
+start()	                Starts the thread
+handle_client()	        Handles an individual client
+
+Remember: The server creates one new thread for each accepted client connection.
