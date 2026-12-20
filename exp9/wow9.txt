@@ -1,0 +1,63 @@
+Experiment 9: Configuration of My Mobile with New DNS Address
+1. Objective
+To configure a mobile device with the IP address of a DNS server.
+2. Theory
+A mobile device uses a DNS server to resolve domain names into IP addresses.
+
+By default, DNS settings may be provided automatically by the Wi-Fi router or mobile network.
+
+We can manually configure DNS settings to use a specific DNS server.
+
+For this experiment, the mobile and DNS server should be connected to the same Wi-Fi network.
+3. Find your computer's local IP address
+On Parrot OS, execute:
+hostname -I
+
+
+Example output:
+192.168.1.10
+
+
+Your actual IP address will probably be different.
+4. Configure Android mobile
+
+
+
+
+6
+
+
+
+
+
+
+Follow these steps:
+1. Open mobile Settings.
+2. Select Wi-Fi.
+3. Connect to the same Wi-Fi network as your computer.
+4. Open the connected Wi-Fi network's settings.
+5. Select Edit or Modify network.
+6. Open Advanced options.
+7. Find IP settings and DNS settings, depending on your Android version.
+8. Configure the DNS address if the interface permits it.
+9. Save the settings.
+Example:
+DNS Server: 192.168.1.10
+
+
+Here, 192.168.1.10 is only an example. Use your actual DNS server IP.
+5. Important note about Android
+Android's Private DNS setting is different from manually setting a normal Wi-Fi DNS server address.
+- Wi-Fi DNS configuration usually accepts an IP address.
+- Private DNS generally requires a DNS-over-TLS provider hostname and a server supporting DNS-over-TLS.
+For your local lab DNS server, use the Wi-Fi network's DNS configuration, not the Private DNS hostname field.
+
+Also, a DNS server listening on 127.0.0.1 is not accessible from your mobile. It must listen on your computer's LAN IP or an appropriate interface.
+6. Verification
+After configuration, you can test DNS resolution from your computer:
+nslookup csebatcheight1019.com 192.168.1.10
+
+
+Replace the DNS server address with your actual computer IP.
+
+For mobile testing, open the domain in your browser after the DNS server is running and reachable.

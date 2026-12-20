@@ -1,0 +1,6 @@
+1. python dns_server.py
+
+2.python http_server.py
+
+3.python dns_client.py
+      Enter domain name: shimanta

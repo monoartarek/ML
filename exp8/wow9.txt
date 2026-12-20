@@ -1,0 +1,292 @@
+Experiment 8: Creation of a Simple DNS Server Using Python (Windows)
+1. Objective
+To create a simple DNS server using Python that converts a domain name into an IP address.
+2. Required Software
+- Python
+- Windows CMD or PowerShell
+- Python library: dnslib
+3. Install Required Library
+Open CMD and type:
+py -m pip install dnslib
+
+
+
+5. Run the Program
+Open CMD in the folder where dns_server.py is saved.
+
+Run:
+py dns_server.py
+
+
+Output:
+DNS Server is Running...
+
+
+Keep this window open.
+6. Test the DNS Server
+Open another CMD window and execute:
+nslookup -port=5353 csebatcheight1019.com 127.0.0.1
+
+
+Expected result:
+Address: 192.168.1.10
+
+
+7. Working Principle
+1. The client sends a domain name to the DNS server.
+2. The DNS server receives the request.
+3. It checks the domain name.
+4. If the domain matches, it returns the corresponding IP address.
+5. The client receives the IP address.
+8. Result
+Successfully created and tested a simple DNS server using Python on Windows.
+Important Viva Questions
+1. What is DNS?
+
+DNS stands for Domain Name System. It converts domain names into IP addresses.
+
+2. What is the purpose of a DNS server?
+
+It helps computers find websites using domain names instead of remembering IP addresses.
+
+3. Which Python library is used?
+
+dnslib.
+
+4. Which port is used by DNS?
+
+The standard DNS port is 53 (UDP and sometimes TCP). In this experiment, we use port 5353 for testing.
+
+5. What is an IP address?
+
+An IP address is a unique network address used to identify a device on a network.
+
+6. What is DNS resolution?
+
+DNS resolution is the process of converting a domain name into an IP address.
+
+Exam tip
+ Remember these three important things:
+- dnslib = Python DNS library.
+- 5353 = Port used in this experiment.
+- 192.168.1.10 = Example IP address returned by the DNS server.
+Note: The program above is for testing on the same Windows computer. 
+For connecting a mobile phone in Experiment 9, the DNS server must listen
+ on the computer's LAN IP address, not 127.0.0.1.
+
+
+
+
+
+
+
+
+
+
+ -----------------------------extra--------------------------------
+ Experiment 8: Explanation of Simple DNS Server Code
+First, understand what we are building.
+
+DNS (Domain Name System) converts a domain name into an IP address.
+
+For example:
+csebatcheight1019.com  →  192.168.1.10
+
+
+Our Python program works like a small DNS server. When someone asks for the IP address of csebatcheight1019.com, our server returns 192.168.1.10.
+1. Complete Code
+from dnslib import *from dnslib.server import *# Create DNS Resolverclass MyResolver(BaseResolver):    def resolve(self, request, handler):        reply = request.reply()        domain = str(request.q.qname)        print("Requested Domain:", domain)        if domain == "csebatcheight1019.com.":            reply.add_answer(                RR(                    request.q.qname,                    QTYPE.A,                    rdata=A("192.168.1.10"),                    ttl=60                )            )        return reply# Create DNS Serverresolver = MyResolver()server = DNSServer(    resolver,    address="127.0.0.1",    port=5353)print("DNS Server is Running...")server.start()
+
+
+2. Line-by-Line Explanation
+Line 1–2: Import libraries
+from dnslib import *from dnslib.server import *
+
+
+Explanation:
+- dnslib is a Python library used to create and handle DNS messages.
+- dnslib.server provides tools to create a DNS server.
+- * means importing all available names from those modules.
+Line 3–4: Create DNS Resolver
+class MyResolver(BaseResolver):
+
+
+Explanation:
+- class creates a class in Python.
+- MyResolver is the name of our class.
+- BaseResolver is the parent class provided by dnslib.
+- We inherit from BaseResolver to create our own DNS request-handling logic.
+Simple meaning: We are creating our own DNS resolver.
+Line 5: Resolve function
+def resolve(self, request, handler):
+
+
+Explanation:
+
+This function handles incoming DNS requests.
+- self refers to the current object.
+- request contains the DNS query from the client.
+- handler contains information about the client connection.
+Simple meaning: When a client asks for a domain's IP address, this function handles the request.
+Line 6: Create DNS reply
+reply = request.reply()
+
+
+Explanation:
+- request.reply() creates a response based on the received DNS request.
+- We store that response in the variable reply.
+Simple meaning: We prepare an answer for the client.
+Line 7: Get domain name
+domain = str(request.q.qname)
+
+
+Explanation:
+- request.q accesses the DNS question.
+- request.q.qname gets the requested domain name.
+- str() converts it into a Python string.
+Example:
+csebatcheight1019.com.
+
+
+Simple meaning: We extract the domain name requested by the client.
+Line 8: Print requested domain
+print("Requested Domain:", domain)
+
+
+Explanation:
+
+Displays the requested domain in the terminal.
+
+Example output:
+Requested Domain: csebatcheight1019.com.
+
+
+Line 9: Check the domain
+if domain == "csebatcheight1019.com.":
+
+
+Explanation:
+- if checks a condition.
+- == compares two values.
+- If the requested domain matches our domain, the server sends an IP address.
+Simple meaning: Check whether the client requested our configured domain.
+Line 10–19: Add DNS answer
+reply.add_answer(    RR(        request.q.qname,        QTYPE.A,        rdata=A("192.168.1.10"),        ttl=60    ))
+
+
+This is the most important part of the program.
+
+Let's understand each part:
+Code	Meaning
+reply.add_answer()	Adds an answer to the DNS response
+RR()	Creates a DNS resource record
+request.q.qname	Requested domain name
+QTYPE.A	Specifies an IPv4 address record
+"A(""192.168.1.10"")"	IP address returned by the server
+ttl=60	The answer can be cached for 60 seconds
+Simple meaning: If the domain matches, return the IP address 192.168.1.10.
+Line 20: Return response
+return reply
+
+
+Explanation:
+
+Returns the DNS response to the DNS server framework, which sends it back to the client.
+Line 21–22: Create resolver object
+resolver = MyResolver()
+
+
+Explanation:
+
+Creates an object of the MyResolver class.
+
+Simple meaning: We activate our custom DNS resolver logic by creating an object.
+Line 23–27: Create DNS server
+server = DNSServer(    resolver,    address="127.0.0.1",    port=5353)
+
+
+Explanation:
+
+This creates the DNS server.
+Parameter	Explanation
+resolver	Handles DNS requests
+"address=""127.0.0.1"""	Server listens only on the local computer
+port=5353	Server listens on port 5353
+Remember:
+- 127.0.0.1 means localhost.
+- 5353 is the port used in our experiment.
+- Standard DNS normally uses port 53.
+Line 28: Print message
+print("DNS Server is Running...")
+
+
+Displays a message to confirm that the server is starting.
+Line 29: Start server
+server.start()
+
+
+Explanation:
+
+Starts the DNS server and allows it to receive DNS requests.
+3. Complete Working Process
+DNS Client
+
+Requests: csebatcheight1019.com
+
+DNS request
+
+DNS Server
+
+MyResolver checks the domain name
+
+Domain matches
+
+DNS Answer
+192.168.1.10
+IPv4 address returned
+
+DNS response
+
+DNS Client receives the IP address
+
+
+4. Important Viva Questions and Answers
+1. What is DNS?
+
+DNS stands for Domain Name System. It converts domain names into IP addresses.
+
+2. What is a DNS resolver?
+
+A DNS resolver processes DNS queries and provides the corresponding answers.
+
+3. What is dnslib?
+
+dnslib is a Python library used to create and handle DNS messages and servers.
+
+4. What is QTYPE.A?
+
+It specifies an A record, which stores an IPv4 address.
+
+5. What is 127.0.0.1?
+
+It is the localhost IP address, representing the same computer.
+
+6. What is TTL?
+
+TTL stands for Time To Live. It specifies how long a DNS answer may be cached.
+
+7. Which port does DNS normally use?
+
+Port 53.
+
+8. What does server.start() do?
+
+It starts the DNS server so that it can receive requests.
+
+9. What is RR?
+
+RR stands for Resource Record. It stores DNS information such as domain names and IP addresses.
+
+10. What happens if the requested domain does not match?
+
+In this program, no answer record is added, so the client receives a response without an IP answer.
