@@ -91,6 +91,232 @@ grandfather(X, Y) :-
     parent(X, Z),
     parent(Z, Y).
 
+
+
+
+
+
+solutions-------------------------->>>>>>>>>>
+
+
+
+
+
+
+
+    content = """PROLOG LAB EXAM – INPUT COMMANDS AND EXPECTED OUTPUTS
+====================================================
+
+First, save the Prolog program as lab.pl and load it in SWI-Prolog:
+
+?- [lab].
+
+----------------------------------------------------
+1. FAMILY FACTS – TRUE OR FALSE
+----------------------------------------------------
+
+i. Is Rasel the father of Halima?
+?- fatherof(rasel, halima).
+Output:
+true.
+
+ii. Is Rikta the mother of Halima?
+?- motherof(rikta, halima).
+Output:
+false.
+
+iii. Is Hera male?
+?- male(hera).
+Output:
+false.
+
+iv. Is Fahima female?
+?- female(fahima).
+Output:
+true.
+
+Find the children of Rasel:
+?- fatherof(rasel, X).
+Output:
+X = halima ;
+X = sumon.
+
+Find male family members:
+?- male(X).
+Output:
+X = rasel ;
+X = kutub.
+
+Find female family members:
+?- female(X).
+Output:
+X = fahima ;
+X = halima.
+
+
+----------------------------------------------------
+2. LIKES – RULES AND STATEMENTS
+----------------------------------------------------
+
+Find everything Sabbir likes:
+?- likes(sabbir, X).
+Output (in order):
+X = flower ;
+X = custard ;
+X = fruits ;
+X = football ;
+X = volleyball.
+
+Find everything Sakib likes:
+?- likes(sakib, X).
+Output (in order):
+X = cricket ;
+X = football ;
+X = volleyball ;
+X = flower ;
+X = custard ;
+X = fruits ;
+X = football ;
+X = volleyball.
+
+Note: Repeated answers occur because both facts and rules can match.
+
+
+----------------------------------------------------
+3. POPULATION DENSITY
+----------------------------------------------------
+
+China:
+?- density(china, D).
+Output:
+D = 100000.
+
+India:
+?- density(india, D).
+Output:
+D = 150000.
+
+USA:
+?- density(usa, D).
+Output:
+D = 200000.
+
+Bangladesh:
+?- density(bangladesh, D).
+Output:
+D = 190000.
+
+Find density for all countries:
+?- density(Country, D).
+
+
+----------------------------------------------------
+4. RULING PERIOD
+----------------------------------------------------
+
+Khalid:
+?- period(khalid, D).
+Output:
+D = 50.
+
+Mohammad:
+?- period(mohammad, D).
+Output:
+D = 19.
+
+Labib:
+?- period(labib, D).
+Output:
+D = 14.
+
+Yakub:
+?- period(yakub, D).
+Output:
+D = 24.
+
+Find the period for all rulers:
+?- period(Person, Duration).
+
+
+----------------------------------------------------
+5. FAMILY TREE RELATIONSHIPS
+----------------------------------------------------
+
+Find all males:
+?- male(X).
+Output:
+X = abid ;
+X = prince ;
+X = sakib ;
+X = sopon.
+
+Find all females:
+?- female(X).
+Output:
+X = riya ;
+X = ripa ;
+X = suma.
+
+Find brothers:
+?- brother(X, Y).
+
+Find sisters:
+?- sister(X, Y).
+
+Find siblings:
+?- sibling(X, Y).
+
+Find grandfathers:
+?- grandfather(X, Y).
+Output:
+X = abid, Y = ripa ;
+X = abid, Y = sakib.
+
+Find grandmothers:
+?- grandmother(X, Y).
+Output:
+X = riya, Y = sopon ;
+X = riya, Y = suma.
+
+
+----------------------------------------------------
+IMPORTANT PROLOG COMMANDS
+----------------------------------------------------
+
+Load the file:
+?- [lab].
+
+Check a fact:
+?- male(rasel).
+
+Find all values:
+?- male(X).
+
+Find children:
+?- fatherof(rasel, X).
+
+Find population density:
+?- density(usa, D).
+
+Find ruling period:
+?- period(khalid, D).
+
+Find siblings:
+?- sibling(X, Y).
+
+NOTES:
+1. Prolog variables must start with a capital letter: X, Y, D.
+2. Facts and fixed names start with lowercase letters: rasel, halima, usa.
+3. After an answer, press semicolon (;) to see the next answer.
+4. Press Enter to stop asking for more answers.
+5. End each query with a period (.).
+"""
+path = "/mnt/data/prolog_lab_exam_commands.txt"
+with open(path, "w", encoding="utf-8") as f:
+    f.write(content)
+print(path)
+
+
 grandmother(X, Y) :-
     female(X),
     parent(X, Z),
