@@ -1,0 +1,97 @@
+%1
+
+fatherof(rasel, halima).
+fatherof(rasel, sumon).
+
+motherof(kutub, halima).
+motherof(rikta, fahima).
+motherof(sabina, fahima).
+
+male(rasel).
+male(kutub).
+
+female(fahima).
+female(halima).
+
+
+% 2
+likes(sakib, cricket).
+likes(sakib, football).
+likes(sakib, volleyball).
+likes(riad, football).
+likes(riad, volleyball).
+likes(sabbir, flower).
+likes(sabbir, custard).
+likes(sabbir, fruits).
+
+likes(sabbir,X) :- likes(X,football).
+likes(sakib, Y) :- likes(sabbir,Y).
+
+% 3
+population(china, 1000000000).
+population(india, 900000000).
+population(usa, 800000000).
+population(bangladesh, 1900000000).
+
+area(china, 10000).
+area(india, 6000).
+area(usa, 4000).
+area(bangladesh, 10000).
+
+density(Country,D):- 
+  population(Country,X),
+  area(Country, Y),
+  D is div(X,Y).
+
+% 4
+reigms(khalid, 1900, 1950).
+reigms(mohammad, 1951, 1970).
+reigms(labib, 1971, 1985).
+reigms(yakub, 1986, 2010).
+
+period(Person,Duration) :- 
+  reigms(Person,S,E),
+  Duration is E - S.
+
+% 5
+% --- Facts: Gender ---
+male(abid).
+male(prince).
+male(sakib).
+male(sopon).
+
+female(riya).
+female(ripa).
+female(suma).
+
+% --- Facts: Parent relationships ---
+parent(abid, prince).
+parent(abid, riya).
+parent(prince, ripa).
+parent(prince, sakib).
+parent(riya, sopon).
+parent(riya, suma).
+
+% --- Rules ---
+sibling(X, Y) :-
+    parent(P, X),
+    parent(P, Y),
+    X \= Y.
+
+brother(X, Y) :-
+    sibling(X, Y),
+    male(X).
+
+sister(X, Y) :-
+    sibling(X, Y),
+    female(X).
+
+grandfather(X, Y) :-
+    male(X),
+    parent(X, Z),
+    parent(Z, Y).
+
+grandmother(X, Y) :-
+    female(X),
+    parent(X, Z),
+    parent(Z, Y).
